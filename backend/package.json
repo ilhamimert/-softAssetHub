@@ -6,7 +6,6 @@
   "scripts": {
     "start": "node --max-old-space-size=2048 server.js",
     "dev": "nodemon server.js",
-    "db:setup": "node scripts/dbSetup.js",
     "test": "jest --runInBand --forceExit",
     "test:watch": "jest --watch --runInBand"
   },

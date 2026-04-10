@@ -9,7 +9,11 @@ frontend/node_modules/
 # Environment files (şifreler burada — asla commit etme)
 .env
 backend/.env
+frontend/.env.production
+frontend/.env.local
 *.env.local
+*.env.production
+*.env.development
 
 # Build outputs
 frontend/dist/
@@ -27,8 +31,9 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+.VSCodeCounter/
 
-# Claude memory (local only)
+# Claude (local only — agents ve memory)
 .claude/
 
 # pgAdmin ERD files

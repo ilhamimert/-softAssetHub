@@ -173,11 +173,10 @@ python _deploy_ssh.py
 
 ## 7. Bekleyen Görevler (Öncelik Sırasıyla)
 
-1. **Lisans Talep Sistemi** — `license_requests` tablosu + 3 endpoint + Licenses.tsx 2. sekme
-2. **HTTP Push Agent** — broadcast cihazlara kurulacak ~50 satır monitoring script
-3. **Şifre Sıfırlama** — admin "geçici şifre" butonu (kısa vade) veya Nodemailer (uzun vade)
-4. **Alert E-posta** — kritik alert → Nodemailer bildirimi
-5. **Log Export** — CSV/PDF aktivite log dışa aktarma
+1. **HTTP Push Agent** — broadcast cihazlara kurulacak ~50 satır monitoring script
+2. **Şifre Sıfırlama** — admin "geçici şifre" butonu (kısa vade) veya Nodemailer (uzun vade)
+3. **Alert E-posta** — kritik alert → Nodemailer bildirimi
+4. **Log Export** — CSV/PDF aktivite log dışa aktarma
 
 ---
 
