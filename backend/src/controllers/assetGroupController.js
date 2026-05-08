@@ -15,10 +15,10 @@ const getByChannel = async (req, res, next) => {
       `SELECT ag.asset_group_id, ag.channel_id, ag.group_name, ag.group_type,
               ag.description, ag.status, ag.created_date, ag.updated_date, ag.is_active,
               c.channel_name,
-              COUNT(DISTINCT a.asset_id) AS asset_count,
-              COUNT(DISTINCT CASE WHEN a.status = 'Active' THEN a.asset_id END) AS active_count,
-              COUNT(DISTINCT CASE WHEN a.status = 'Maintenance' THEN a.asset_id END) AS maintenance_count,
-              COUNT(DISTINCT CASE WHEN a.status = 'Faulty' THEN a.asset_id END) AS faulty_count
+              COUNT(DISTINCT a.asset_id)::INT AS asset_count,
+              COUNT(DISTINCT CASE WHEN a.status = 'Active' THEN a.asset_id END)::INT AS active_count,
+              COUNT(DISTINCT CASE WHEN a.status = 'Maintenance' THEN a.asset_id END)::INT AS maintenance_count,
+              COUNT(DISTINCT CASE WHEN a.status = 'Faulty' THEN a.asset_id END)::INT AS faulty_count
        FROM asset_groups ag
        JOIN channels c ON c.channel_id = ag.channel_id
        LEFT JOIN assets a ON a.asset_group_id = ag.asset_group_id AND a.is_active = TRUE
@@ -63,7 +63,7 @@ const getAll = async (req, res, next) => {
       `SELECT ag.asset_group_id, ag.channel_id, ag.group_name, ag.group_type,
               ag.description, ag.status, ag.created_date, ag.is_active,
               c.channel_name,
-              COUNT(DISTINCT a.asset_id) AS asset_count
+              COUNT(DISTINCT a.asset_id)::INT AS asset_count
        FROM asset_groups ag
        JOIN channels c ON c.channel_id = ag.channel_id
        LEFT JOIN assets a ON a.asset_group_id = ag.asset_group_id AND a.is_active = TRUE
@@ -85,10 +85,10 @@ const getById = async (req, res, next) => {
     const { id } = req.params;
     const result = await query(
       `SELECT ag.*, c.channel_name,
-              COUNT(DISTINCT a.asset_id) AS asset_count,
-              COUNT(DISTINCT CASE WHEN a.status = 'Active' THEN a.asset_id END) AS active_count,
-              COUNT(DISTINCT CASE WHEN a.status = 'Maintenance' THEN a.asset_id END) AS maintenance_count,
-              COUNT(DISTINCT CASE WHEN a.status = 'Faulty' THEN a.asset_id END) AS faulty_count,
+              COUNT(DISTINCT a.asset_id)::INT AS asset_count,
+              COUNT(DISTINCT CASE WHEN a.status = 'Active' THEN a.asset_id END)::INT AS active_count,
+              COUNT(DISTINCT CASE WHEN a.status = 'Maintenance' THEN a.asset_id END)::INT AS maintenance_count,
+              COUNT(DISTINCT CASE WHEN a.status = 'Faulty' THEN a.asset_id END)::INT AS faulty_count,
               AVG(m.cpu_usage)          AS avg_cpu,
               AVG(m.temperature)        AS avg_temperature,
               AVG(m.power_consumption)  AS avg_power

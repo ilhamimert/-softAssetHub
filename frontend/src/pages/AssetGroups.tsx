@@ -192,7 +192,7 @@ export function AssetGroups() {
     acc[t] = groups.filter(g => g.groupType === t).length;
     return acc;
   }, {});
-  const totalAssets = groups.reduce((s, g) => s + (g.assetCount ?? 0), 0);
+  const totalAssets = groups.reduce((s, g) => s + Number(g.assetCount ?? 0), 0);
 
   return (
     <div className="flex flex-col gap-6 p-6">
@@ -219,8 +219,8 @@ export function AssetGroups() {
           <p className="text-xl font-display font-bold text-[#e4e7ec]">{groups.length}</p>
           <p className="text-[10px] text-[#8b919e] uppercase tracking-wider">Toplam Grup</p>
         </div>
-        <div className="bg-[#1a1d23] border border-[#2e333d] rounded-lg px-4 py-3">
-          <p className="text-xl font-display font-bold text-[#e4e7ec]">{totalAssets}</p>
+        <div className="bg-[#1a1d23] border border-[#2e333d] rounded-lg px-4 py-3 overflow-hidden">
+          <p className="text-xl font-display font-bold text-[#e4e7ec] truncate" title={String(totalAssets)}>{totalAssets.toLocaleString('tr-TR')}</p>
           <p className="text-[10px] text-[#8b919e] uppercase tracking-wider">Toplam Varlık</p>
         </div>
         <div className="bg-[#1a1d23] border border-[#2e333d] rounded-lg px-4 py-3">
