@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { monitoringApi, alertApi } from '@/api/client';
 import type { AssetMonitoring, HeatmapAsset, Alert, MonitoringAsset } from '@/types';
 import { cn, tempColor } from '@/lib/utils';
-import { Wifi, WifiOff, Zap, Thermometer, Activity, List, LayoutGrid, Search } from 'lucide-react';
+import { Wifi, WifiOff, Activity, List, LayoutGrid, Search } from 'lucide-react';
 import { MonitoringCard } from '@/components/monitoring/MonitoringCard';
 import { MonitoringRow } from '@/components/monitoring/MonitoringRow';
 

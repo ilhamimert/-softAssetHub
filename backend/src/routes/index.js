@@ -108,9 +108,9 @@ router.delete('/maintenance/:id', authenticate, requireAdmin, maintCtrl.remove);
 // ── Alerts ────────────────────────────────────────────────────────────────────
 router.get('/alerts', authenticate, alertCtrl.getAll);
 router.get('/alerts/dashboard', authenticate, alertCtrl.getDashboard);
-router.post('/alerts', authenticate, alertCtrl.create);
-router.post('/alerts/bulk-resolve', authenticate, alertCtrl.bulkResolve);
-router.put('/alerts/:id/resolve', authenticate, alertCtrl.resolve);
+router.post('/alerts', authenticate, requireRole('Technician'), alertCtrl.create);
+router.post('/alerts/bulk-resolve', authenticate, requireRole('Technician'), alertCtrl.bulkResolve);
+router.put('/alerts/:id/resolve', authenticate, requireRole('Technician'), alertCtrl.resolve);
 router.delete('/alerts/:id', authenticate, requireAdmin, alertCtrl.remove);
 
 // ── Analytics ─────────────────────────────────────────────────────────────────

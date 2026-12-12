@@ -19,13 +19,13 @@ const generateTokens = (user) => {
   };
 
   const accessToken = jwt.sign(payload, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || '365d',
+    expiresIn: process.env.JWT_EXPIRES_IN || '15m',
   });
 
   const refreshToken = jwt.sign(
     { userId: user.userId },
     process.env.JWT_REFRESH_SECRET,
-    { expiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '365d' }
+    { expiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d' }
   );
 
   return { accessToken, refreshToken };

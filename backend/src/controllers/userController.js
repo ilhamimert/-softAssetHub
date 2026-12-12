@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const { query } = require('../config/database');
 const { createError } = require('../middleware/errorHandler');
@@ -94,15 +95,29 @@ const update = async (req, res, next) => {
       return next(createError('Rol değiştirme yetkisi yok.', 403, 'FORBIDDEN'));
     }
 
-    if (req.user.role === 'Manager') {
-      const targetResult = await query(`SELECT role, channel_id FROM users WHERE user_id = $1`, [parseInt(id)]);
+    // Admin dışındakiler: Manager kendi kanalındakileri, diğer roller yalnız kendini düzenler.
+    // Kanal ve etkinlik durumu yetki belirler; yalnız yetkili biri değiştirebilir.
+    if (req.user.role !== 'Admin') {
+      const isSelf = parseInt(id) === req.user.userId;
+      const isManager = req.user.role === 'Manager';
+      if (!isSelf && !isManager) {
+        return next(createError('Yalnız kendi hesabınızı düzenleyebilirsiniz.', 403, 'FORBIDDEN'));
+      }
+
+      const targetResult = await query(`SELECT role, channel_id, is_active FROM users WHERE user_id = $1`, [parseInt(id)]);
       const targetUser = targetResult.recordset[0];
       if (!targetUser) return next(createError('Kullanıcı bulunamadı.', 404, 'NOT_FOUND'));
       if (targetUser.role === 'Admin') {
         return next(createError('Yöneticiler yetkili Admin hesaplarını düzenleyemez.', 403, 'FORBIDDEN'));
       }
-      if (req.user.channelId && targetUser.channelId !== req.user.channelId) {
+      if (!isSelf && req.user.channelId && targetUser.channelId !== req.user.channelId) {
         return next(createError('Sadece yetkili olduğunuz kanaldaki kullanıcıları düzenleyebilirsiniz.', 403, 'FORBIDDEN'));
+      }
+
+      const changesChannel = Boolean(channelId) && parseInt(channelId) !== targetUser.channelId;
+      const changesStatus = isActive !== undefined && isActive !== null && Boolean(isActive) !== Boolean(targetUser.isActive);
+      if (changesChannel || (changesStatus && (isSelf || !isManager))) {
+        return next(createError('Kanal veya hesap durumunu değiştirme yetkiniz yok.', 403, 'FORBIDDEN'));
       }
     }
 
@@ -219,7 +234,7 @@ const resetPassword = async (req, res, next) => {
 
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
     let tempPassword = '';
-    for (let i = 0; i < 12; i++) tempPassword += chars[Math.floor(Math.random() * chars.length)];
+    for (let i = 0; i < 12; i++) tempPassword += chars[crypto.randomInt(chars.length)];
 
     const hash = await bcrypt.hash(tempPassword, 10);
     await query('UPDATE users SET password_hash = $1, updated_date = NOW() WHERE user_id = $2', [hash, userId]);
